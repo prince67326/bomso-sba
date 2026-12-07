@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bomso SBA Recovery</title>
+<style>
+body{font-family:Arial,sans-serif;padding:20px;background:#f4f6f8;color:#17202a}
+main{max-width:700px;margin:auto;background:white;padding:20px;border-radius:12px}
+button{padding:14px;margin:8px 4px;background:#1459a6;color:white;border:0;border-radius:8px;font-size:16px}
+textarea{width:100%;height:220px;box-sizing:border-box}
+.notice{background:#fff3cd;padding:12px}
+</style>
+</head>
+<body>
+<main>
+<h2>Bomso SBA — Data Recovery</h2>
+<p class="notice">This page only reads saved data. It does not change or delete your marks. Keep this backup private.</p>
+<button id="prepare">Prepare recovery copy</button>
+<button id="download" disabled>Download backup</button>
+<p id="status">Ready.</p>
+<p id="summary"></p>
+<textarea id="preview" readonly placeholder="Recovery data will appear here."></textarea>
+</main>
+<script>
+let backup="";
+document.getElementById("prepare").onclick=function(){
+ try{
+  let entries={};
+  let keys=[];
+  for(let i=0;i<localStorage.length;i++){
+   let k=localStorage.key(i);
+   if(k && k.startsWith("bomso_")){
+    keys.push(k);
+    let v=localStorage.getItem(k);
+    try{entries[k]=JSON.parse(v)}catch(e){entries[k]=v}
+   }
+  }
+  backup=JSON.stringify({
+   format:"Bomso-SBA-Recovery-v1",
+   date:new Date().toISOString(),
+   origin:location.origin,
+   entries:entries
+  },null,2);
+  document.getElementById("preview").value=backup;
+  document.getElementById("summary").textContent=keys.length+" saved data items found: "+keys.join(", ");
+  document.getElementById("download").disabled=keys.length===0;
+  document.getElementById("status").textContent=keys.length?"Recovery copy prepared. Nothing was changed.":"No Bomso data found in this browser.";
+ }catch(e){
+  document.getElementById("status").textContent="Error: "+e.message;
+ }
+};
+document.getElementById("download").onclick=function(){
+ if(!backup)return;
+ let blob=new Blob([backup],{type:"application/json"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;
+ a.download="bomso-sba-recovery-backup.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ document.getElementById("status").textContent="Download requested. Check Safari Downloads.";
+};
+</script>
+</body>
+</html>
