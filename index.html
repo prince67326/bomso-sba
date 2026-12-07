@@ -361,7 +361,7 @@ body{background:#f3f6f4;color:#1d3025;padding:18px}
 </div></div>
 </main></div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyA9f7veE8TJDvbFKl-OJDsktT5BUcosDEY",authDomain:"bomso-jhs.firebaseapp.com",databaseURL:"https://bomso-jhs-default-rtdb.firebaseio.com",projectId:"bomso-jhs",storageBucket:"bomso-jhs.firebasestorage.app",messagingSenderId:"663445780265",appId:"1:663445780265:web:fd98842b17b99c2081e938"};
+const firebaseConfig={apiKey:"AIzaSyA6ogavkh0FzDVh3-x9tNzgfKPeoakpwN4",authDomain:"bomso-sba.firebaseapp.com",databaseURL:"https://bomso-sba-default-rtdb.firebaseio.com",projectId:"bomso-sba",storageBucket:"bomso-sba.firebasestorage.app",messagingSenderId:"521096694994",appId:"1:521096694994:web:affa152054ce6bbc9f310b"};
 let firebaseReady=false;try{firebase.initializeApp(firebaseConfig);firebaseReady=true;}catch(e){console.log(e);}
 function cp(x){return JSON.parse(JSON.stringify(x));}
 let LOGIN_EMAIL="bomsojhs@gmail.com";
@@ -417,12 +417,45 @@ function mergeCloudValue(base,local,remote){
 }
 function applyCloudSnapshot(d){cloudApplyingRemote=true;try{if(Array.isArray(d.DATA))DATA=d.DATA;store=d.store||store;attStore=d.attStore||attStore;blankSlots=d.blankSlots||blankSlots;archiveStore=d.archiveStore||archiveStore;promoHistory=d.promoHistory||promoHistory;metaStore=d.metaStore||metaStore;logoStore=d.logoStore||logoStore;localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));let old=document.getElementById('cls').value;rebuildClasses();document.getElementById('cls').innerHTML=classes.map(c=>'<option>'+c+'</option>').join('');if(old&&classes.includes(old))document.getElementById('cls').value=old;buildAcademicYears();refreshArchiveSelect();let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();}finally{cloudApplyingRemote=false;}}
 function stopCloudListener(){if(cloudListenerRef&&cloudListenerHandler)cloudListenerRef.off('value',cloudListenerHandler);cloudListenerRef=null;cloudListenerHandler=null;}
-function startCloudListener(){stopCloudListener();cloudListenerRef=firebase.database().ref('bomso/main');cloudListenerHandler=ss=>{if(!loggedIn||!cloudSyncReady||viewingArchive||!ss.exists())return;const d=ss.val()||{},stamp=Number(d.updatedAt)||0;if(cloudBusy||cloudDirty)return;if(stamp&&cloudBaseState&&stamp<=Number(cloudBaseState.updatedAt||0))return;cloudBaseState=cp(d);applyCloudSnapshot(d);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live — updated from another teacher';};cloudListenerRef.on('value',cloudListenerHandler,err=>{console.error(err);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live sync disconnected';});}
-async function saveCloudStateNow(){if(!cloudSyncReady||!loggedIn||viewingArchive)return;const local=cloudSnapshot(),base=cloudBaseState?cp(cloudBaseState):{};const result=await firebase.database().ref('bomso/main').transaction(current=>{const remote=current||{};const merged=mergeCloudValue(base,local,remote)||{};merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);return merged;});if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');const committed=cp(result.snapshot.val()||{});cloudBaseState=committed;const localCheck=cp(local),remoteCheck=cp(committed);delete localCheck.updatedAt;delete remoteCheck.updatedAt;if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);cloudDirty=false;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saved online — teacher changes merged';}
+function startCloudListener(){stopCloudListener();cloudListenerRef=firebase.database().ref('bomso-sba-v2');cloudListenerHandler=ss=>{if(!loggedIn||!cloudSyncReady||viewingArchive||!ss.exists())return;const d=ss.val()||{},stamp=Number(d.updatedAt)||0;if(cloudBusy||cloudDirty)return;if(stamp&&cloudBaseState&&stamp<=Number(cloudBaseState.updatedAt||0))return;cloudBaseState=cp(d);applyCloudSnapshot(d);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live — updated from another teacher';};cloudListenerRef.on('value',cloudListenerHandler,err=>{console.error(err);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live sync disconnected';});}
+async function saveCloudStateNow(){if(!cloudSyncReady||!loggedIn||viewingArchive)return;const local=cloudSnapshot(),base=cloudBaseState?cp(cloudBaseState):{};const result=await firebase.database().ref('bomso-sba-v2').transaction(current=>{const remote=current||{};const merged=mergeCloudValue(base,local,remote)||{};merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);return merged;});if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');const committed=cp(result.snapshot.val()||{});cloudBaseState=committed;const localCheck=cp(local),remoteCheck=cp(committed);delete localCheck.updatedAt;delete remoteCheck.updatedAt;if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);cloudDirty=false;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saved online — teacher changes merged';}
 function scheduleCloudSave(){if(cloudApplyingRemote||!cloudSyncReady||!loggedIn||viewingArchive)return;cloudDirty=true;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saving changes…';clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{cloudBusy=true;await saveCloudStateNow();}catch(e){console.error('Firebase merged save failed:',e);let x=document.getElementById('cloudStatus');if(x)x.textContent='Cloud save failed — local copy retained';}finally{cloudBusy=false;}},700);}
 function localSave(m){if(viewingArchive){if(m)alert('READ ONLY — Archive view. Press Exit Archive first.');return;}try{localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));}catch(e){console.warn('Local save error:',e);}let el=document.getElementById('cloudStatus');if(el)el.textContent=cloudSyncReady?'Saving locally and syncing…':'Saved on this device';scheduleCloudSave();if(m)alert(cloudSyncReady?'Saved on this device and syncing online.':'Saved on this device; online sync starts after login.');}
 function pushToFirebase(){scheduleCloudSave();}
-async function pullFromFirebase(){if(!firebaseReady)return;try{let ref=firebase.database().ref('bomso/main'),ss=await ref.once('value'),remote=ss.val()||{};if(remote.DATA||remote.store||remote.attStore){if(Array.isArray(remote.DATA))DATA=remote.DATA;store=Object.assign({},store,remote.store||{});attStore=Object.assign({},attStore,remote.attStore||{});blankSlots=Object.assign({},blankSlots,remote.blankSlots||{});archiveStore=Object.assign({},archiveStore,remote.archiveStore||{});promoHistory=remote.promoHistory||promoHistory;metaStore=remote.metaStore||metaStore;logoStore=remote.logoStore||logoStore;}cloudBaseState=cp(remote);cloudSyncReady=true;applyCloudSnapshot({...cloudSnapshot(),...remote,DATA:remote.DATA||DATA,store:Object.assign({},store,remote.store||{}),attStore:Object.assign({},attStore,remote.attStore||{})});if(!remote.DATA||!remote.updatedAt)scheduleCloudSave();startCloudListener();let el=document.getElementById('cloudStatus');if(el)el.textContent='Connected — live multi-teacher sync active';}catch(e){console.error('Firebase load failed:',e);let el=document.getElementById('cloudStatus');if(el)el.textContent='Firebase connection failed — local mode';}}
+async function pullFromFirebase(){
+ if(!firebaseReady)return;
+ try{
+  const ref=firebase.database().ref('bomso-sba-v2');
+  const ss=await ref.once('value');
+  const remote=ss.val();
+  const hasCloudData=!!(remote&&(remote.DATA||remote.store||remote.attStore||remote.blankSlots||remote.archiveStore||remote.promoHistory||remote.metaStore||remote.logoStore));
+  if(!hasCloudData){
+   cloudSyncReady=false;
+   cloudBaseState=null;
+   const el=document.getElementById('cloudStatus');
+   if(el)el.textContent='New cloud location is empty — restore the iPhone backup before syncing';
+   return;
+  }
+  if(Array.isArray(remote.DATA))DATA=remote.DATA;
+  store=Object.assign({},store,remote.store||{});
+  attStore=Object.assign({},attStore,remote.attStore||{});
+  blankSlots=Object.assign({},blankSlots,remote.blankSlots||{});
+  archiveStore=Object.assign({},archiveStore,remote.archiveStore||{});
+  promoHistory=remote.promoHistory||promoHistory;
+  metaStore=remote.metaStore||metaStore;
+  logoStore=remote.logoStore||logoStore;
+  cloudBaseState=cp(remote);
+  cloudSyncReady=true;
+  applyCloudSnapshot({...cloudSnapshot(),...remote,DATA:remote.DATA||DATA,store:Object.assign({},store,remote.store||{}),attStore:Object.assign({},attStore,remote.attStore||{})});
+  startCloudListener();
+  const el=document.getElementById('cloudStatus');
+  if(el)el.textContent='Connected — live multi-teacher sync active';
+ }catch(e){
+  console.error('Firebase load failed:',e);
+  const el=document.getElementById('cloudStatus');
+  if(el)el.textContent='Firebase connection failed — local mode';
+ }
+}
 function isOld(cls){return String(cls||'').indexOf('OLD STUDENTS')===0;}
 function activeClasses(){return [...new Set(DATA.filter(d=>!isOld(d[0])).map(d=>d[0]))];}
 function rebuildClasses(){classes=activeClasses();['JHS 1A','JHS 1B','JHS 1C','JHS 2A','JHS 2B','JHS 2C','JHS 3A','JHS 3B','JHS 3C'].forEach(c=>{if(!classes.includes(c))classes.push(c);});}
@@ -1004,7 +1037,7 @@ async function makeReportPdfBlob(){if(typeof html2pdf==='undefined'){alert('PDF 
 async function downloadCurrentReportPDF(){let d=await makeReportPdfBlob();if(!d)return;let u=URL.createObjectURL(d.blob),a=document.createElement('a');a.href=u;a.download=d.file;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 async function shareCurrentReportPDF(channel){if(channel==='gmail'){let em=(document.getElementById('parentGmail').value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){alert('Enter a valid parent Gmail address first.');document.getElementById('parentGmail').focus();return;}}if(channel==='whatsapp'){let ph=(document.getElementById('parentWhatsApp').value||'').trim();if(!ph){alert('Enter the parent WhatsApp number first.');document.getElementById('parentWhatsApp').focus();return;}}let d=await makeReportPdfBlob();if(!d)return;let u=URL.createObjectURL(d.blob),a=document.createElement('a');a.href=u;a.download=d.file;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);if(channel==='gmail'){let email=(document.getElementById('parentGmail').value||'').trim();let url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent('Bomso M/A JHS Report - '+d.learner+' - '+d.term)+'&body='+encodeURIComponent('Dear Parent/Guardian,\\n\\nPlease find attached the academic report for '+d.learner+' ('+d.cls+'), '+d.term+'.\\n\\nRegards,\\nBomso M/A JHS.');window.open(url,'_blank');alert('The report PDF has been downloaded. Attach it to the Gmail draft before sending.');}else{let phone=(document.getElementById('parentWhatsApp').value||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='233'+phone.slice(1);window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('Bomso M/A JHS report for '+d.learner+' ('+d.cls+'), '+d.term+'. Please see the attached PDF.'),'_blank');alert('The report PDF has been downloaded. Attach it in the WhatsApp chat before sending.');}}
 let sel=document.getElementById('cls');sel.innerHTML=classes.map(c=>'<option>'+c+'</option>').join('');buildAcademicYears();refreshArchiveSelect();render();refreshTranscriptLearners();
-if(firebaseReady){document.getElementById('cloudStatus').innerText='Firebase Connected - bomso-jhs - Login to load';}
+if(firebaseReady){document.getElementById('cloudStatus').innerText='Firebase Connected - bomso-sba - Login to load';}
 document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 document.getElementById('loginEmail').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 </script></body></html>
