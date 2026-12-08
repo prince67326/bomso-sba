@@ -401,7 +401,7 @@ if(s.promoHistory)promoHistory=s.promoHistory;
 if(s.metaStore)metaStore=s.metaStore;
 if(s.year){metaStore.year=s.year;metaStore.academicYear=s.year;}
 }
-let cloudSyncReady=false,cloudDirty=false,cloudBusy=false,cloudSaveTimer=null,cloudListenerRef=null,cloudListenerHandler=null,cloudBaseState=null,cloudApplyingRemote=false;
+let cloudSyncReady=false,cloudDirty=false,cloudBusy=false,cloudSaveTimer=null,cloudListenerRef=null,cloudListenerHandler=null,cloudBaseState=null,cloudApplyingRemote=false,cloudEditVersion=0;
 function cloudSnapshot(){return {DATA:cp(DATA),store:cp(store),attStore:cp(attStore),blankSlots:cp(blankSlots),archiveStore:cp(archiveStore),promoHistory:cp(promoHistory),metaStore:cp(metaStore),logoStore:cp(logoStore),updatedAt:Date.now()};}
 function cloudEqual(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 function cloudArrayIdentity(v,i){if(Array.isArray(v)&&v.length>=2&&typeof v[0]==='string'&&typeof v[1]==='string')return 'student:'+v[0]+'|'+v[1];if(v&&typeof v==='object'&&typeof v.name==='string')return 'name:'+v.name;if(v&&typeof v==='object'&&(v.from||v.year)&&v.when)return 'history:'+(v.from||v.year)+'|'+(v.to||'')+'|'+v.when;return 'index:'+i;}
@@ -418,8 +418,64 @@ function mergeCloudValue(base,local,remote){
 function applyCloudSnapshot(d){cloudApplyingRemote=true;try{if(Array.isArray(d.DATA))DATA=d.DATA;store=d.store||store;attStore=d.attStore||attStore;blankSlots=d.blankSlots||blankSlots;archiveStore=d.archiveStore||archiveStore;promoHistory=d.promoHistory||promoHistory;metaStore=d.metaStore||metaStore;logoStore=d.logoStore||logoStore;localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));let old=document.getElementById('cls').value;rebuildClasses();document.getElementById('cls').innerHTML=classes.map(c=>'<option>'+c+'</option>').join('');if(old&&classes.includes(old))document.getElementById('cls').value=old;buildAcademicYears();refreshArchiveSelect();let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();}finally{cloudApplyingRemote=false;}}
 function stopCloudListener(){if(cloudListenerRef&&cloudListenerHandler)cloudListenerRef.off('value',cloudListenerHandler);cloudListenerRef=null;cloudListenerHandler=null;}
 function startCloudListener(){stopCloudListener();cloudListenerRef=firebase.database().ref('bomso-sba-v2');cloudListenerHandler=ss=>{if(!loggedIn||!cloudSyncReady||viewingArchive||!ss.exists())return;const d=ss.val()||{},stamp=Number(d.updatedAt)||0;if(cloudBusy||cloudDirty)return;if(stamp&&cloudBaseState&&stamp<=Number(cloudBaseState.updatedAt||0))return;cloudBaseState=cp(d);applyCloudSnapshot(d);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live — updated from another teacher';};cloudListenerRef.on('value',cloudListenerHandler,err=>{console.error(err);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live sync disconnected';});}
-async function saveCloudStateNow(){if(!cloudSyncReady||!loggedIn||viewingArchive)return;const local=cloudSnapshot(),base=cloudBaseState?cp(cloudBaseState):{};const result=await firebase.database().ref('bomso-sba-v2').transaction(current=>{const remote=current||{};const merged=mergeCloudValue(base,local,remote)||{};merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);return merged;});if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');const committed=cp(result.snapshot.val()||{});cloudBaseState=committed;const localCheck=cp(local),remoteCheck=cp(committed);delete localCheck.updatedAt;delete remoteCheck.updatedAt;if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);cloudDirty=false;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saved online — teacher changes merged';}
-function scheduleCloudSave(){if(cloudApplyingRemote||!cloudSyncReady||!loggedIn||viewingArchive)return;cloudDirty=true;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saving changes…';clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{cloudBusy=true;await saveCloudStateNow();}catch(e){console.error('Firebase merged save failed:',e);let x=document.getElementById('cloudStatus');if(x)x.textContent='Cloud save failed — local copy retained';}finally{cloudBusy=false;}},700);}
+async function saveCloudStateNow(){
+ if(!cloudSyncReady||!loggedIn||viewingArchive)return;
+ const saveVersion=cloudEditVersion;
+ const local=cloudSnapshot();
+ const base=cloudBaseState?cp(cloudBaseState):{};
+ const result=await firebase.database().ref('bomso-sba-v2').transaction(current=>{
+  const remote=current||{};
+  const merged=mergeCloudValue(base,local,remote)||{};
+  merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);
+  return merged;
+ });
+ if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');
+ const committed=cp(result.snapshot.val()||{});
+ cloudBaseState=committed;
+ if(cloudEditVersion===saveVersion){
+  const localCheck=cp(local),remoteCheck=cp(committed);
+  delete localCheck.updatedAt;
+  delete remoteCheck.updatedAt;
+  if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);
+  cloudDirty=false;
+ }else{
+  cloudDirty=true;
+ }
+ let el=document.getElementById('cloudStatus');
+ if(el)el.textContent='Saved online - teacher changes merged';
+}
+async function runCloudSaveQueue(){
+ if(cloudBusy||!cloudSyncReady||!loggedIn||viewingArchive)return;
+ clearTimeout(cloudSaveTimer);
+ cloudBusy=true;
+ try{
+  while(cloudDirty&&cloudSyncReady&&loggedIn&&!viewingArchive){
+   cloudDirty=false;
+   await saveCloudStateNow();
+  }
+ }catch(e){
+  console.error('Firebase merged save failed:',e);
+  cloudDirty=true;
+  let x=document.getElementById('cloudStatus');
+  if(x)x.textContent='Cloud save failed - local copy retained; retrying';
+ }finally{
+  cloudBusy=false;
+  if(cloudDirty&&cloudSyncReady&&loggedIn&&!viewingArchive){
+   clearTimeout(cloudSaveTimer);
+   cloudSaveTimer=setTimeout(runCloudSaveQueue,2000);
+  }
+ }
+}
+
+function scheduleCloudSave(){
+ if(cloudApplyingRemote||!cloudSyncReady||!loggedIn||viewingArchive)return;
+ cloudDirty=true;
+ cloudEditVersion++;
+ let el=document.getElementById('cloudStatus');
+ if(el)el.textContent='Saving changes...';
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(runCloudSaveQueue,700);
+}
 function localSave(m){if(viewingArchive){if(m)alert('READ ONLY — Archive view. Press Exit Archive first.');return;}try{localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));}catch(e){console.warn('Local save error:',e);}let el=document.getElementById('cloudStatus');if(el)el.textContent=cloudSyncReady?'Saving locally and syncing…':'Saved on this device';scheduleCloudSave();if(m)alert(cloudSyncReady?'Saved on this device and syncing online.':'Saved on this device; online sync starts after login.');}
 function pushToFirebase(){scheduleCloudSave();}
 async function pullFromFirebase(){
