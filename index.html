@@ -170,6 +170,151 @@ body{background:#f3f6f4;color:#1d3025;padding:18px}
  .topQuickActions{gap:5px}
  .topQuickBtn{font-size:9px!important;padding:6px 7px!important}
 }
+
+/* ==========================================================
+   BOMSO SBA — PHONE RESPONSIVE IMPROVEMENTS
+   Presentation-only CSS. Does not change app logic or data.
+   ========================================================== */
+@media screen and (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { padding: 8px !important; overflow-x: hidden; }
+  body::before { width: 92vw; height: 92vw; opacity: .10; }
+
+  .topHeader {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px !important;
+    padding: 11px !important;
+    border-radius: 12px !important;
+    align-items: center !important;
+  }
+  .topBrand { min-width: 0; }
+  .topBrand h1, .topHeader .topBrand h1 { font-size: clamp(17px, 5vw, 21px) !important; line-height: 1.2; }
+  .topBrand h3 { font-size: 11px !important; line-height: 1.5 !important; }
+  .topBrand h3 select { max-width: 118px; font-size: 12px; }
+  #cloudStatus { display: inline-block; max-width: 100%; white-space: normal; font-size: 10px !important; padding: 4px 7px !important; }
+  .topLogos { grid-column: 2 !important; grid-row: 1 !important; gap: 4px !important; }
+  .topLogos img { width: 34px !important; height: 34px !important; }
+  .topQuickActions {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+  }
+  .topQuickBtn { width: 100%; min-height: 38px !important; font-size: 11px !important; padding: 7px 6px !important; }
+
+  .appLayout { display: block !important; margin-top: 10px !important; }
+  .appLayout > .tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px !important;
+    margin: 0 0 10px !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+  .navHeading { grid-column: 1 / -1 !important; display: block !important; padding: 3px 6px 8px !important; }
+  .appLayout > .tabs button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    padding: 8px 7px !important;
+    font-size: 11px !important;
+    line-height: 1.2;
+    white-space: normal !important;
+  }
+  .navIcon { width: 23px !important; height: 23px !important; flex: 0 0 23px !important; font-size: 14px !important; }
+  .navFoot { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 5px !important; padding-top: 8px !important; }
+  .navFoot button { width: 100% !important; }
+  .appMain { width: 100% !important; min-width: 0 !important; }
+
+  .welcomePanel { padding: 15px !important; gap: 10px !important; }
+  .welcomePanel h2 { font-size: 18px !important; line-height: 1.25; }
+  .welcomePanel p { font-size: 12px !important; }
+  .welcomeMark { width: 42px !important; height: 42px !important; border-radius: 12px !important; font-size: 22px !important; flex: 0 0 42px; }
+  .workspaceGrid { grid-template-columns: 1fr !important; gap: 9px !important; }
+  .workspaceTile { min-height: 104px !important; padding: 13px !important; }
+  .tileIcon { width: 32px !important; height: 32px !important; margin-bottom: 8px !important; }
+  .dashCards { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .dashCard { min-width: 0 !important; padding: 10px !important; }
+  .dashCard b { font-size: 22px !important; overflow-wrap: anywhere; }
+  .dashCard span { font-size: 10px !important; }
+
+  .card { padding: 11px !important; border-radius: 11px !important; }
+  .bar, .appMain .bar, .appMain .reportControls, .appMain .transcriptControls,
+  .appMain .broadControls, .appMain #tab5 > .card {
+    padding: 11px !important;
+    gap: 8px !important;
+    border-radius: 11px !important;
+  }
+  .bar > *, .reportControls > *, .transcriptControls > *, .broadControls > *, .archiveActions > * {
+    max-width: 100%;
+  }
+  .bar label, .reportControls label, .transcriptControls label, .broadControls label {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 12px !important;
+    flex-wrap: wrap;
+  }
+  .bar select, .bar input, .reportControls select, .reportControls input,
+  .transcriptControls select, .broadControls select {
+    max-width: 100% !important;
+    min-width: 0;
+    font-size: 16px !important;
+  }
+  .bar button, .reportControls button, .transcriptControls button,
+  .broadControls button, .promotionActions button {
+    min-height: 40px !important;
+    white-space: normal !important;
+  }
+  .appMain .reportControls > div, .appMain .transcriptControls > div { gap: 8px !important; }
+  .promotionActions { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .archiveActions { display: flex; flex-direction: column; align-items: stretch !important; }
+  .archiveActions > * { width: 100% !important; }
+
+  /* Wide mark sheets remain readable: swipe horizontally within each table. */
+  .appMain table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .appMain table th, .appMain table td { white-space: nowrap; }
+  .appMain input.cell { width: 48px !important; min-width: 48px; font-size: 16px !important; }
+  .appMain input.nameIn { min-width: 150px !important; font-size: 16px !important; }
+  .appMain select.attSel { min-width: 135px; font-size: 14px !important; }
+
+  .passChart { overflow: hidden; }
+  .passRow { grid-template-columns: 64px minmax(45px, 1fr) 72px !important; gap: 6px !important; }
+  .passClass { font-size: 10px !important; }
+  .passValue { font-size: 10px !important; }
+  .repHead { gap: 6px; }
+  .repHead h2 { font-size: 17px !important; }
+  .repHead h3 { font-size: 13px !important; }
+  .repHead img { width: 52px !important; height: 52px !important; }
+  #loginScreen { padding: 10px !important; }
+  .loginBox { padding: 17px !important; }
+  .loginLogos img { width: 68px !important; height: 68px !important; }
+}
+
+@media screen and (max-width: 360px) {
+  .topLogos img { width: 29px !important; height: 29px !important; }
+  .appLayout > .tabs button { font-size: 10px !important; padding: 7px 5px !important; }
+  .navIcon { width: 20px !important; height: 20px !important; flex-basis: 20px !important; }
+  .dashCards { grid-template-columns: 1fr !important; }
+}
+
+@media print {
+  .appMain table { display: table !important; overflow: visible !important; width: 100% !important; }
+}
+
 </style></head><body>
 <div id="loginScreen"><div class="loginBox"><div class="loginLogos"><img id="loginCoat" src="ghana-coat.png"><img id="loginLogo" src="bomso-logo.png"></div><h2>BOMSO M/A JHS</h2><h4>School Based Assessment System<br>OFORIKROM MUNICIPAL</h4><div style="text-align:left"><label>Email</label><input id="loginEmail" type="email" placeholder="Enter email e.g. bomsojhs@gmail.com" value="bomsojhs@gmail.com"><label>Password</label><input id="loginPass" type="password" placeholder="Enter password" value=""><label style="font-size:12px"><input type="checkbox" onclick="let p=document.getElementById('loginPass');p.type=p.type=='password'?'text':'password';" style="width:auto"> Show password</label></div><button class="btn" onclick="doLogin()">Login</button></div></div>
 <div id="archiveBanner">VIEWING ARCHIVE — <span id="archiveBannerYear"></span> — READ ONLY &nbsp; <button class="btn dark" onclick="exitArchive()">Exit Archive — Back to Current Year</button></div>
@@ -216,7 +361,7 @@ body{background:#f3f6f4;color:#1d3025;padding:18px}
 </div></div>
 </main></div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyA9f7veE8TJDvbFKl-OJDsktT5BUcosDEY",authDomain:"bomso-jhs.firebaseapp.com",databaseURL:"https://bomso-jhs-default-rtdb.firebaseio.com",projectId:"bomso-jhs",storageBucket:"bomso-jhs.firebasestorage.app",messagingSenderId:"663445780265",appId:"1:663445780265:web:fd98842b17b99c2081e938"};
+const firebaseConfig={apiKey:"AIzaSyA6ogavkh0FzDVh3-x9tNzgfKPeoakpwN4",authDomain:"bomso-sba.firebaseapp.com",databaseURL:"https://bomso-sba-default-rtdb.firebaseio.com",projectId:"bomso-sba",storageBucket:"bomso-sba.firebasestorage.app",messagingSenderId:"521096694994",appId:"1:521096694994:web:affa152054ce6bbc9f310b"};
 let firebaseReady=false;try{firebase.initializeApp(firebaseConfig);firebaseReady=true;}catch(e){console.log(e);}
 function cp(x){return JSON.parse(JSON.stringify(x));}
 let LOGIN_EMAIL="bomsojhs@gmail.com";
@@ -256,7 +401,7 @@ if(s.promoHistory)promoHistory=s.promoHistory;
 if(s.metaStore)metaStore=s.metaStore;
 if(s.year){metaStore.year=s.year;metaStore.academicYear=s.year;}
 }
-let cloudSyncReady=false,cloudDirty=false,cloudBusy=false,cloudSaveTimer=null,cloudListenerRef=null,cloudListenerHandler=null,cloudBaseState=null,cloudApplyingRemote=false;
+let cloudSyncReady=false,cloudDirty=false,cloudBusy=false,cloudSaveTimer=null,cloudListenerRef=null,cloudListenerHandler=null,cloudBaseState=null,cloudApplyingRemote=false,cloudEditVersion=0;
 function cloudSnapshot(){return {DATA:cp(DATA),store:cp(store),attStore:cp(attStore),blankSlots:cp(blankSlots),archiveStore:cp(archiveStore),promoHistory:cp(promoHistory),metaStore:cp(metaStore),logoStore:cp(logoStore),updatedAt:Date.now()};}
 function cloudEqual(a,b){return JSON.stringify(a)===JSON.stringify(b);}
 function cloudArrayIdentity(v,i){if(Array.isArray(v)&&v.length>=2&&typeof v[0]==='string'&&typeof v[1]==='string')return 'student:'+v[0]+'|'+v[1];if(v&&typeof v==='object'&&typeof v.name==='string')return 'name:'+v.name;if(v&&typeof v==='object'&&(v.from||v.year)&&v.when)return 'history:'+(v.from||v.year)+'|'+(v.to||'')+'|'+v.when;return 'index:'+i;}
@@ -272,12 +417,101 @@ function mergeCloudValue(base,local,remote){
 }
 function applyCloudSnapshot(d){cloudApplyingRemote=true;try{if(Array.isArray(d.DATA))DATA=d.DATA;store=d.store||store;attStore=d.attStore||attStore;blankSlots=d.blankSlots||blankSlots;archiveStore=d.archiveStore||archiveStore;promoHistory=d.promoHistory||promoHistory;metaStore=d.metaStore||metaStore;logoStore=d.logoStore||logoStore;localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));let old=document.getElementById('cls').value;rebuildClasses();document.getElementById('cls').innerHTML=classes.map(c=>'<option>'+c+'</option>').join('');if(old&&classes.includes(old))document.getElementById('cls').value=old;buildAcademicYears();refreshArchiveSelect();let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();}finally{cloudApplyingRemote=false;}}
 function stopCloudListener(){if(cloudListenerRef&&cloudListenerHandler)cloudListenerRef.off('value',cloudListenerHandler);cloudListenerRef=null;cloudListenerHandler=null;}
-function startCloudListener(){stopCloudListener();cloudListenerRef=firebase.database().ref('bomso/main');cloudListenerHandler=ss=>{if(!loggedIn||!cloudSyncReady||viewingArchive||!ss.exists())return;const d=ss.val()||{},stamp=Number(d.updatedAt)||0;if(cloudBusy||cloudDirty)return;if(stamp&&cloudBaseState&&stamp<=Number(cloudBaseState.updatedAt||0))return;cloudBaseState=cp(d);applyCloudSnapshot(d);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live — updated from another teacher';};cloudListenerRef.on('value',cloudListenerHandler,err=>{console.error(err);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live sync disconnected';});}
-async function saveCloudStateNow(){if(!cloudSyncReady||!loggedIn||viewingArchive)return;const local=cloudSnapshot(),base=cloudBaseState?cp(cloudBaseState):{};const result=await firebase.database().ref('bomso/main').transaction(current=>{const remote=current||{};const merged=mergeCloudValue(base,local,remote)||{};merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);return merged;});if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');const committed=cp(result.snapshot.val()||{});cloudBaseState=committed;const localCheck=cp(local),remoteCheck=cp(committed);delete localCheck.updatedAt;delete remoteCheck.updatedAt;if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);cloudDirty=false;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saved online — teacher changes merged';}
-function scheduleCloudSave(){if(cloudApplyingRemote||!cloudSyncReady||!loggedIn||viewingArchive)return;cloudDirty=true;let el=document.getElementById('cloudStatus');if(el)el.textContent='Saving changes…';clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{cloudBusy=true;await saveCloudStateNow();}catch(e){console.error('Firebase merged save failed:',e);let x=document.getElementById('cloudStatus');if(x)x.textContent='Cloud save failed — local copy retained';}finally{cloudBusy=false;}},700);}
+function startCloudListener(){stopCloudListener();cloudListenerRef=firebase.database().ref('bomso-sba-v2');cloudListenerHandler=ss=>{if(!loggedIn||!cloudSyncReady||viewingArchive||!ss.exists())return;const d=ss.val()||{},stamp=Number(d.updatedAt)||0;if(cloudBusy||cloudDirty)return;if(stamp&&cloudBaseState&&stamp<=Number(cloudBaseState.updatedAt||0))return;cloudBaseState=cp(d);applyCloudSnapshot(d);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live — updated from another teacher';};cloudListenerRef.on('value',cloudListenerHandler,err=>{console.error(err);let el=document.getElementById('cloudStatus');if(el)el.textContent='Live sync disconnected';});}
+async function saveCloudStateNow(){
+ if(!cloudSyncReady||!loggedIn||viewingArchive)return;
+ const saveVersion=cloudEditVersion;
+ const local=cloudSnapshot();
+ const base=cloudBaseState?cp(cloudBaseState):{};
+ const result=await firebase.database().ref('bomso-sba-v2').transaction(current=>{
+  const remote=current||{};
+  const merged=mergeCloudValue(base,local,remote)||{};
+  merged.updatedAt=Math.max(Date.now(),Number(remote.updatedAt||0)+1);
+  return merged;
+ });
+ if(!result.committed)throw new Error('Firebase could not commit merged updates. Please retry.');
+ const committed=cp(result.snapshot.val()||{});
+ cloudBaseState=committed;
+ if(cloudEditVersion===saveVersion){
+  const localCheck=cp(local),remoteCheck=cp(committed);
+  delete localCheck.updatedAt;
+  delete remoteCheck.updatedAt;
+  if(!cloudEqual(localCheck,remoteCheck))applyCloudSnapshot(committed);
+  cloudDirty=false;
+ }else{
+  cloudDirty=true;
+ }
+ let el=document.getElementById('cloudStatus');
+ if(el)el.textContent='Saved online - teacher changes merged';
+}
+async function runCloudSaveQueue(){
+ if(cloudBusy||!cloudSyncReady||!loggedIn||viewingArchive)return;
+ clearTimeout(cloudSaveTimer);
+ cloudBusy=true;
+ try{
+  while(cloudDirty&&cloudSyncReady&&loggedIn&&!viewingArchive){
+   cloudDirty=false;
+   await saveCloudStateNow();
+  }
+ }catch(e){
+  console.error('Firebase merged save failed:',e);
+  cloudDirty=true;
+  let x=document.getElementById('cloudStatus');
+  if(x)x.textContent='Cloud save failed - local copy retained; retrying';
+ }finally{
+  cloudBusy=false;
+  if(cloudDirty&&cloudSyncReady&&loggedIn&&!viewingArchive){
+   clearTimeout(cloudSaveTimer);
+   cloudSaveTimer=setTimeout(runCloudSaveQueue,2000);
+  }
+ }
+}
+
+function scheduleCloudSave(){
+ if(cloudApplyingRemote||!cloudSyncReady||!loggedIn||viewingArchive)return;
+ cloudDirty=true;
+ cloudEditVersion++;
+ let el=document.getElementById('cloudStatus');
+ if(el)el.textContent='Saving changes...';
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(runCloudSaveQueue,700);
+}
 function localSave(m){if(viewingArchive){if(m)alert('READ ONLY — Archive view. Press Exit Archive first.');return;}try{localStorage.setItem('bomso_data_all',JSON.stringify(DATA));localStorage.setItem('bomso_data_promoted',JSON.stringify(DATA));localStorage.setItem('bomso_v2',JSON.stringify(store));localStorage.setItem('bomso_att',JSON.stringify(attStore));localStorage.setItem('bomso_meta',JSON.stringify(metaStore));localStorage.setItem('bomso_logos',JSON.stringify(logoStore));localStorage.setItem('bomso_blanks',JSON.stringify(blankSlots));localStorage.setItem('bomso_archive',JSON.stringify(archiveStore));localStorage.setItem('bomso_promotion_history',JSON.stringify(promoHistory));}catch(e){console.warn('Local save error:',e);}let el=document.getElementById('cloudStatus');if(el)el.textContent=cloudSyncReady?'Saving locally and syncing…':'Saved on this device';scheduleCloudSave();if(m)alert(cloudSyncReady?'Saved on this device and syncing online.':'Saved on this device; online sync starts after login.');}
 function pushToFirebase(){scheduleCloudSave();}
-async function pullFromFirebase(){if(!firebaseReady)return;try{let ref=firebase.database().ref('bomso/main'),ss=await ref.once('value'),remote=ss.val()||{};if(remote.DATA||remote.store||remote.attStore){if(Array.isArray(remote.DATA))DATA=remote.DATA;store=Object.assign({},store,remote.store||{});attStore=Object.assign({},attStore,remote.attStore||{});blankSlots=Object.assign({},blankSlots,remote.blankSlots||{});archiveStore=Object.assign({},archiveStore,remote.archiveStore||{});promoHistory=remote.promoHistory||promoHistory;metaStore=remote.metaStore||metaStore;logoStore=remote.logoStore||logoStore;}cloudBaseState=cp(remote);cloudSyncReady=true;applyCloudSnapshot({...cloudSnapshot(),...remote,DATA:remote.DATA||DATA,store:Object.assign({},store,remote.store||{}),attStore:Object.assign({},attStore,remote.attStore||{})});if(!remote.DATA||!remote.updatedAt)scheduleCloudSave();startCloudListener();let el=document.getElementById('cloudStatus');if(el)el.textContent='Connected — live multi-teacher sync active';}catch(e){console.error('Firebase load failed:',e);let el=document.getElementById('cloudStatus');if(el)el.textContent='Firebase connection failed — local mode';}}
+async function pullFromFirebase(){
+ if(!firebaseReady)return;
+ try{
+  const ref=firebase.database().ref('bomso-sba-v2');
+  const ss=await ref.once('value');
+  const remote=ss.val();
+  const hasCloudData=!!(remote&&(remote.DATA||remote.store||remote.attStore||remote.blankSlots||remote.archiveStore||remote.promoHistory||remote.metaStore||remote.logoStore));
+  if(!hasCloudData){
+   cloudSyncReady=false;
+   cloudBaseState=null;
+   const el=document.getElementById('cloudStatus');
+   if(el)el.textContent='New cloud location is empty — restore the iPhone backup before syncing';
+   return;
+  }
+  if(Array.isArray(remote.DATA))DATA=remote.DATA;
+  store=Object.assign({},store,remote.store||{});
+  attStore=Object.assign({},attStore,remote.attStore||{});
+  blankSlots=Object.assign({},blankSlots,remote.blankSlots||{});
+  archiveStore=Object.assign({},archiveStore,remote.archiveStore||{});
+  promoHistory=remote.promoHistory||promoHistory;
+  metaStore=remote.metaStore||metaStore;
+  logoStore=remote.logoStore||logoStore;
+  cloudBaseState=cp(remote);
+  cloudSyncReady=true;
+  applyCloudSnapshot({...cloudSnapshot(),...remote,DATA:remote.DATA||DATA,store:Object.assign({},store,remote.store||{}),attStore:Object.assign({},attStore,remote.attStore||{})});
+  startCloudListener();
+  const el=document.getElementById('cloudStatus');
+  if(el)el.textContent='Connected — live multi-teacher sync active';
+ }catch(e){
+  console.error('Firebase load failed:',e);
+  const el=document.getElementById('cloudStatus');
+  if(el)el.textContent='Firebase connection failed — local mode';
+ }
+}
 function isOld(cls){return String(cls||'').indexOf('OLD STUDENTS')===0;}
 function activeClasses(){return [...new Set(DATA.filter(d=>!isOld(d[0])).map(d=>d[0]))];}
 function rebuildClasses(){classes=activeClasses();['JHS 1A','JHS 1B','JHS 1C','JHS 2A','JHS 2B','JHS 2C','JHS 3A','JHS 3B','JHS 3C'].forEach(c=>{if(!classes.includes(c))classes.push(c);});}
@@ -735,7 +969,16 @@ function loadMeta(){if(metaStore.vac)document.getElementById('vacDate').value=me
 function getBroadList(){let mode=document.getElementById('broadMode').value;let term=document.getElementById('term').value;let entries=[];if(mode=='single'){let cls=document.getElementById('cls').value;DATA.filter(d=>d[0]==cls).forEach(d=>entries.push({cls:cls,name:d[1]}));}else if(mode=='jhs1'){['JHS 1A','JHS 1B','JHS 1C'].forEach(cls=>{DATA.filter(d=>d[0]==cls).forEach(d=>entries.push({cls:cls,name:d[1]}));});}else if(mode=='jhs2'){['JHS 2A','JHS 2B','JHS 2C'].forEach(cls=>{DATA.filter(d=>d[0]==cls).forEach(d=>entries.push({cls:cls,name:d[1]}));});}else if(mode=='jhs3'){['JHS 3A','JHS 3B','JHS 3C'].forEach(cls=>{DATA.filter(d=>d[0]==cls).forEach(d=>entries.push({cls:cls,name:d[1]}));});}else{DATA.filter(d=>!isOld(d[0])).forEach(d=>entries.push({cls:d[0],name:d[1]}));}entries.sort((a,b)=>a.name.localeCompare(b.name));let list=entries.map(e=>{let s=learnerSummary(e.cls,term,e.name);return {cls:e.cls,name:e.name,aggr:s.aggr,has:s.has,marks:s.marks,grades:s.grades,total:s.total,raw:s.raw};});let withMarks=[...list].filter(x=>x.has).sort((a,b)=>a.aggr-b.aggr);let posMap={};withMarks.forEach((r,i)=>{if(i==0)posMap[r.cls+'|'+r.name]=1;else if(r.aggr!==withMarks[i-1].aggr)posMap[r.cls+'|'+r.name]=i+1;else posMap[r.cls+'|'+r.name]=posMap[withMarks[i-1].cls+'|'+withMarks[i-1].name];});list.forEach(r=>{r.pos=r.has?posMap[r.cls+'|'+r.name]:null;});return list;}
 function calcCoreBest(cls,term,name){let core=["English Language","Mathematics","Integrated Science","Social Studies"];let others=["Creative Arts","Computing","RME","Asante Twi","French","Career Technology"];let coreMarks=core.map(s=>{let m=getScoreFor(cls,s,term,name);return m?m.total:0});let coreGrades=core.map(s=>{let m=getScoreFor(cls,s,term,name);return m?beceGrade(m.total):9});let otherList=others.map(s=>{let m=getScoreFor(cls,s,term,name);return {subj:s,mark:m?m.total:0,grade:m?beceGrade(m.total):9}});otherList.sort((a,b)=>a.grade-b.grade||b.mark-a.mark);let best2=otherList.slice(0,2);let rawScore=coreMarks.reduce((a,b)=>a+b,0)+best2.reduce((a,b)=>a+b.mark,0);let aggr=coreGrades.reduce((a,b)=>a+b,0)+best2.reduce((a,b)=>a+b.grade,0);let totalScore=REP_SUBJECTS.reduce((sum,s)=>{let m=getScoreFor(cls,s,term,name);return sum+(m?m.total:0)},0);return {rawScore,aggr,best2,coreMarks,coreGrades,totalScore};}
 function fillBlankSlot(cls,el,sexSel){if(blockIfArchive()){el.value='';return;}let n=(el.value||'').trim().toUpperCase();if(!n)return;if(DATA.some(d=>d[0]==cls&&d[1]==n)){alert('Already exists');el.value='';return;}let sex=sexSel?sexSel.value:'F';DATA.push([cls,n,sex]);sortClassInDATA(cls);blankSlots[cls]=Math.max(0,(blankSlots[cls]||0)-1);saveBlanks();saveDATA();render();}
-function render(){let rows=getRows();let q=(document.getElementById('search').value||'').toLowerCase();let filt=rows.map((r,i)=>{let o={name:r.name,sex:r.sex,ind:r.ind,grp:r.grp,cls:r.cls,pro:r.pro,exm:r.exm,_i:i};return o;}).filter(r=>r.name.toLowerCase().includes(q));let calc=filt.map(r=>{let t=(+r.ind||0)+(+r.grp||0)+(+r.cls||0)+(+r.pro||0);return {name:r.name,sex:r.sex,ind:r.ind,grp:r.grp,cls:r.cls,pro:r.pro,exm:r.exm,_i:r._i,ttl:t,m50:t/2,e50:(+r.exm||0)/2,all:t/2+(+r.exm||0)/2}});let srt=[...calc].sort((a,b)=>b.all-a.all);let pm={};srt.forEach((r,i)=>{pm[r._i]=i==0?1:(r.all==srt[i-1].all?pm[srt[i-1]._i]:i+1)});let curCls=document.getElementById('cls').value;document.getElementById('title').innerText='Total: '+rows.length+' '+curCls+' - '+document.getElementById('subj').value+' - '+document.getElementById('term').value+((blankSlots[curCls]||0)?' + '+blankSlots[curCls]+' blank spaces':'')+(viewingArchive?' — VIEWING ARCHIVE '+viewingArchive+' (Read Only)':'');let tbodyHtml=calc.map((r,idx)=>{let g=grade(r.all);return '<tr><td>'+(idx+1)+'</td><td class="name"><input class="nameIn" value="'+r.name+'" onchange="editName('+r._i+',this)"></td><td><select onchange="editSex('+r._i+',this.value)"><option '+(r.sex=='M'?'selected':'')+'>M</option><option '+(r.sex=='F'?'selected':'')+'>F</option></select></td><td><input class="cell" type="number" data-assessment="ind" data-learner-index="'+r._i+'" value="'+r.ind+'" oninput="edit('+r._i+',\'ind\',this)" onblur="render()"></td><td><input class="cell" type="number" data-assessment="grp" data-learner-index="'+r._i+'" value="'+r.grp+'" oninput="edit('+r._i+',\'grp\',this)" onblur="render()"></td><td><input class="cell" type="number" data-assessment="cls" data-learner-index="'+r._i+'" value="'+r.cls+'" oninput="edit('+r._i+',\'cls\',this)" onblur="render()"></td><td><input class="cell" type="number" data-assessment="pro" data-learner-index="'+r._i+'" value="'+r.pro+'" oninput="edit('+r._i+',\'pro\',this)" onblur="render()"></td><td>'+r.ttl+'</td><td>'+r.m50.toFixed(1)+'</td><td><input class="cell" type="number" data-assessment="exm" data-learner-index="'+r._i+'" value="'+r.exm+'" oninput="edit('+r._i+',\'exm\',this)" onblur="render()"></td><td>'+r.e50.toFixed(1)+'</td><td><b>'+r.all.toFixed(1)+'</b></td><td>'+pm[r._i]+(pm[r._i]==1?'st':pm[r._i]==2?'nd':pm[r._i]==3?'rd':'th')+'</td><td>'+g[0]+'</td><td>'+g[1]+'</td><td><button class="btn red small" onclick="deleteLearner('+r._i+')">Delete</button></td></tr>'}).join('');let blanks=blankSlots[curCls]||0;if(blanks>0&&!q&&!viewingArchive){for(let b=0;b<blanks;b++){tbodyHtml+='<tr class="blankRow"><td>'+(rows.length+b+1)+'</td><td class="name"><input class="nameIn" placeholder="Type new Class 6 name here..." onchange="fillBlankSlot(\''+curCls+'\',this,this.parentElement.nextElementSibling.querySelector(\'select\'))"></td><td><select><option>F</option><option>M</option></select></td><td colspan="13" style="text-align:left">Blank space '+(b+1)+' / '+blanks+'</td><td>-</td></tr>';}}document.getElementById('tbody').innerHTML=tbodyHtml;let att=getAtt();document.getElementById('attTitle').innerText=curCls+' - '+document.getElementById('term').value+(viewingArchive?' — ARCHIVE '+viewingArchive:'');document.getElementById('attBody').innerHTML=att.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="name">'+r.name+'</td><td><input class="cell" value="'+(r.att||'')+'" oninput="editAtt('+i+',\'att\',this.value)" placeholder="e.g. 45/60"></td><td>'+attSelect(i,'conduct',r.conduct||'',CONDUCT_OPTIONS)+'</td><td>'+attSelect(i,'attitude',r.attitude||'',ATTITUDE_OPTIONS)+'</td><td>'+attSelect(i,'interest',r.interest||'',INTEREST_OPTIONS)+'</td><td>'+attSelect(i,'remarks',r.remarks||'',REMARK_OPTIONS)+'</td></tr>').join('');let cls=curCls,term=document.getElementById('term').value;let bl=getBroadList();let mode=document.getElementById('broadMode').value;let titleText=mode=='single'?cls+' - '+term+' - Roll: '+bl.length:mode=='jhs1'?'JHS 1 COMBINED - '+term+' - Roll: '+bl.length:mode=='jhs2'?'JHS 2 COMBINED - '+term+' - Roll: '+bl.length:mode=='jhs3'?'JHS 3 COMBINED - '+term+' - Roll: '+bl.length:'WHOLE SCHOOL COMBINED (Active Only) - '+term+' - Roll: '+bl.length;if(viewingArchive)titleText+=' — ARCHIVE '+viewingArchive;document.getElementById('broadTitle').innerText=titleText;document.getElementById('broadBody').innerHTML=bl.map((r,i)=>{let cells=r.marks.map((m,j)=>{let g=r.grades[j];return '<td>'+(m==null?'-':m.toFixed(1))+'</td><td>'+(g==null?'-':g)+'</td>'}).join('');return '<tr><td class="name">'+r.name+'</td>'+cells+'<td>'+(r.has?r.total.toFixed(1):'-')+'</td><td>'+(r.has?r.aggr:'-')+'</td><td>'+(r.has?r.raw.toFixed(1):'-')+'</td><td>'+(r.has?suffix(r.pos):'-')+'</td><td>'+r.cls+'</td></tr>'}).join('');let passCount=bl.filter(r=>r.has&&r.aggr<=30).length;let pct=bl.length?((passCount/bl.length)*100).toFixed(1):'0.0';document.getElementById('overallPass').innerText='Overall % Pass by AGGR 30 or Better: '+pct+'% ('+passCount+' / '+bl.length+')';let subjNames=["English Language","Mathematics","Social Studies","Integrated Science","Asante Twi","RME","Computing","French","Creative Arts","Career Technology"];let subjRows=subjNames.map((sn,si)=>{let counts=[0,0,0,0,0,0,0,0,0];let pass=0;bl.forEach(r=>{let g=r.grades[si];if(g!=null){counts[g-1]++;if(g<=6)pass++;}});return '<tr><td style="text-align:left">'+sn+'</td>'+counts.map(c=>'<td>'+c+'</td>').join('')+'<td><b>'+pass+'</b></td></tr>'}).join('');document.getElementById('gradesBySubject').innerHTML='<h3>GRADES & PASS BY SUBJECT</h3><table><thead><tr><th>SUBJECT</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>PASS (1-6)</th></tr></thead><tbody>'+subjRows+'</tbody></table>';document.getElementById('broadDate').innerText=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});let sel=document.getElementById('repLearner');if(sel.options.length==0||sel.dataset.cls!=cls||sel.options.length!=rows.length){sel.dataset.cls=cls;sel.innerHTML=rows.map(r=>'<option>'+r.name+'</option>').join('');}loadMeta();updateLogoStatus();refreshArchiveSelect();renderPromoHistory();renderReport();renderDashboard();refreshTranscriptLearners();}
+function refreshVisibleMarkCalculations(){
+  const body=document.getElementById('tbody');if(!body)return;
+  const trs=[...body.querySelectorAll('tr')].filter(tr=>tr.querySelector('input[data-assessment]'));
+  const visible=[];
+  trs.forEach(tr=>{const input=tr.querySelector('input[data-assessment]');const index=Number(input&&input.dataset.learnerIndex);const row=getRows()[index];if(!row)return;const total=(Number(row.ind)||0)+(Number(row.grp)||0)+(Number(row.cls)||0)+(Number(row.pro)||0);const exam=Number(row.exm)||0;visible.push({tr,index,total,m50:total/2,e50:exam/2,all:total/2+exam/2});});
+  const ranked=[...visible].sort((a,b)=>b.all-a.all);const positions=new Map();
+  ranked.forEach((r,i)=>positions.set(r.index,i===0?1:(r.all===ranked[i-1].all?positions.get(ranked[i-1].index):i+1)));
+  visible.forEach(r=>{const cells=r.tr.cells;if(!cells||cells.length<15)return;cells[7].textContent=r.total;cells[8].textContent=r.m50.toFixed(1);cells[10].textContent=r.e50.toFixed(1);cells[11].innerHTML='<b>'+r.all.toFixed(1)+'</b>';const pos=positions.get(r.index);cells[12].textContent=pos+(pos===1?'st':pos===2?'nd':pos===3?'rd':'th');const g=grade(r.all);cells[13].textContent=g[0];cells[14].textContent=g[1];});
+}
+function render(){let rows=getRows();let q=(document.getElementById('search').value||'').toLowerCase();let filt=rows.map((r,i)=>{let o={name:r.name,sex:r.sex,ind:r.ind,grp:r.grp,cls:r.cls,pro:r.pro,exm:r.exm,_i:i};return o;}).filter(r=>r.name.toLowerCase().includes(q));let calc=filt.map(r=>{let t=(+r.ind||0)+(+r.grp||0)+(+r.cls||0)+(+r.pro||0);return {name:r.name,sex:r.sex,ind:r.ind,grp:r.grp,cls:r.cls,pro:r.pro,exm:r.exm,_i:r._i,ttl:t,m50:t/2,e50:(+r.exm||0)/2,all:t/2+(+r.exm||0)/2}});let srt=[...calc].sort((a,b)=>b.all-a.all);let pm={};srt.forEach((r,i)=>{pm[r._i]=i==0?1:(r.all==srt[i-1].all?pm[srt[i-1]._i]:i+1)});let curCls=document.getElementById('cls').value;document.getElementById('title').innerText='Total: '+rows.length+' '+curCls+' - '+document.getElementById('subj').value+' - '+document.getElementById('term').value+((blankSlots[curCls]||0)?' + '+blankSlots[curCls]+' blank spaces':'')+(viewingArchive?' — VIEWING ARCHIVE '+viewingArchive+' (Read Only)':'');let tbodyHtml=calc.map((r,idx)=>{let g=grade(r.all);return '<tr><td>'+(idx+1)+'</td><td class="name"><input class="nameIn" value="'+r.name+'" onchange="editName('+r._i+',this)"></td><td><select onchange="editSex('+r._i+',this.value)"><option '+(r.sex=='M'?'selected':'')+'>M</option><option '+(r.sex=='F'?'selected':'')+'>F</option></select></td><td><input class="cell" type="number" data-assessment="ind" data-learner-index="'+r._i+'" value="'+r.ind+'" oninput="edit('+r._i+',\'ind\',this)"></td><td><input class="cell" type="number" data-assessment="grp" data-learner-index="'+r._i+'" value="'+r.grp+'" oninput="edit('+r._i+',\'grp\',this)"></td><td><input class="cell" type="number" data-assessment="cls" data-learner-index="'+r._i+'" value="'+r.cls+'" oninput="edit('+r._i+',\'cls\',this)"></td><td><input class="cell" type="number" data-assessment="pro" data-learner-index="'+r._i+'" value="'+r.pro+'" oninput="edit('+r._i+',\'pro\',this)"></td><td>'+r.ttl+'</td><td>'+r.m50.toFixed(1)+'</td><td><input class="cell" type="number" data-assessment="exm" data-learner-index="'+r._i+'" value="'+r.exm+'" oninput="edit('+r._i+',\'exm\',this)"></td><td>'+r.e50.toFixed(1)+'</td><td><b>'+r.all.toFixed(1)+'</b></td><td>'+pm[r._i]+(pm[r._i]==1?'st':pm[r._i]==2?'nd':pm[r._i]==3?'rd':'th')+'</td><td>'+g[0]+'</td><td>'+g[1]+'</td><td><button class="btn red small" onclick="deleteLearner('+r._i+')">Delete</button></td></tr>'}).join('');let blanks=blankSlots[curCls]||0;if(blanks>0&&!q&&!viewingArchive){for(let b=0;b<blanks;b++){tbodyHtml+='<tr class="blankRow"><td>'+(rows.length+b+1)+'</td><td class="name"><input class="nameIn" placeholder="Type new Class 6 name here..." onchange="fillBlankSlot(\''+curCls+'\',this,this.parentElement.nextElementSibling.querySelector(\'select\'))"></td><td><select><option>F</option><option>M</option></select></td><td colspan="13" style="text-align:left">Blank space '+(b+1)+' / '+blanks+'</td><td>-</td></tr>';}}document.getElementById('tbody').innerHTML=tbodyHtml;let att=getAtt();document.getElementById('attTitle').innerText=curCls+' - '+document.getElementById('term').value+(viewingArchive?' — ARCHIVE '+viewingArchive:'');document.getElementById('attBody').innerHTML=att.map((r,i)=>'<tr><td>'+(i+1)+'</td><td class="name">'+r.name+'</td><td><input class="cell" value="'+(r.att||'')+'" oninput="editAtt('+i+',\'att\',this.value)" placeholder="e.g. 45/60"></td><td>'+attSelect(i,'conduct',r.conduct||'',CONDUCT_OPTIONS)+'</td><td>'+attSelect(i,'attitude',r.attitude||'',ATTITUDE_OPTIONS)+'</td><td>'+attSelect(i,'interest',r.interest||'',INTEREST_OPTIONS)+'</td><td>'+attSelect(i,'remarks',r.remarks||'',REMARK_OPTIONS)+'</td></tr>').join('');let cls=curCls,term=document.getElementById('term').value;let bl=getBroadList();let mode=document.getElementById('broadMode').value;let titleText=mode=='single'?cls+' - '+term+' - Roll: '+bl.length:mode=='jhs1'?'JHS 1 COMBINED - '+term+' - Roll: '+bl.length:mode=='jhs2'?'JHS 2 COMBINED - '+term+' - Roll: '+bl.length:mode=='jhs3'?'JHS 3 COMBINED - '+term+' - Roll: '+bl.length:'WHOLE SCHOOL COMBINED (Active Only) - '+term+' - Roll: '+bl.length;if(viewingArchive)titleText+=' — ARCHIVE '+viewingArchive;document.getElementById('broadTitle').innerText=titleText;document.getElementById('broadBody').innerHTML=bl.map((r,i)=>{let cells=r.marks.map((m,j)=>{let g=r.grades[j];return '<td>'+(m==null?'-':m.toFixed(1))+'</td><td>'+(g==null?'-':g)+'</td>'}).join('');return '<tr><td class="name">'+r.name+'</td>'+cells+'<td>'+(r.has?r.total.toFixed(1):'-')+'</td><td>'+(r.has?r.aggr:'-')+'</td><td>'+(r.has?r.raw.toFixed(1):'-')+'</td><td>'+(r.has?suffix(r.pos):'-')+'</td><td>'+r.cls+'</td></tr>'}).join('');let passCount=bl.filter(r=>r.has&&r.aggr<=30).length;let pct=bl.length?((passCount/bl.length)*100).toFixed(1):'0.0';document.getElementById('overallPass').innerText='Overall % Pass by AGGR 30 or Better: '+pct+'% ('+passCount+' / '+bl.length+')';let subjNames=["English Language","Mathematics","Social Studies","Integrated Science","Asante Twi","RME","Computing","French","Creative Arts","Career Technology"];let subjRows=subjNames.map((sn,si)=>{let counts=[0,0,0,0,0,0,0,0,0];let pass=0;bl.forEach(r=>{let g=r.grades[si];if(g!=null){counts[g-1]++;if(g<=6)pass++;}});return '<tr><td style="text-align:left">'+sn+'</td>'+counts.map(c=>'<td>'+c+'</td>').join('')+'<td><b>'+pass+'</b></td></tr>'}).join('');document.getElementById('gradesBySubject').innerHTML='<h3>GRADES & PASS BY SUBJECT</h3><table><thead><tr><th>SUBJECT</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>PASS (1-6)</th></tr></thead><tbody>'+subjRows+'</tbody></table>';document.getElementById('broadDate').innerText=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});let sel=document.getElementById('repLearner');if(sel.options.length==0||sel.dataset.cls!=cls||sel.options.length!=rows.length){sel.dataset.cls=cls;sel.innerHTML=rows.map(r=>'<option>'+r.name+'</option>').join('');}loadMeta();updateLogoStatus();refreshArchiveSelect();renderPromoHistory();renderReport();renderDashboard();refreshTranscriptLearners();}
 function renderDashboard(){let term=document.getElementById('term').value;let all=[];classes.forEach(cls=>{DATA.filter(d=>d[0]==cls).forEach(d=>{let s=learnerSummary(cls,term,d[1]);if(s.complete)all.push({cls,name:d[1],aggr:s.beceAggr,raw:s.raw})})});let activeCount=DATA.filter(d=>!isOld(d[0])).length;document.getElementById('dTotal').innerText=activeCount;document.getElementById('dClasses').innerText=classes.length;let pass=all.filter(x=>x.aggr<=30).length;document.getElementById('dPass').innerText=all.length?((pass/all.length)*100).toFixed(1)+'%':'-';let best=[...all].sort((a,b)=>a.aggr-b.aggr)[0];document.getElementById('dBest').innerText=best?best.name+' ('+best.cls+' - '+best.aggr+')':'-';let byClass=classes.map(cls=>{let l=all.filter(x=>x.cls==cls);let p=l.filter(x=>x.aggr<=30).length;return {cls,total:l.length,pass:p,pct:l.length?((p/l.length)*100):0}});let bestClass=[...byClass].sort((a,b)=>b.pct-a.pct)[0];document.getElementById('dBestClass').innerText=bestClass?bestClass.cls+' - '+bestClass.pct.toFixed(1)+'%':'-';document.getElementById('dashByClass').innerHTML='<div class="passChart"><div class="passChartHead"><span class="passChartTitle">Class pass-rate comparison</span><span class="passChartNote">Percentage of learners with AGGR 30 or better</span></div><div class="passAxis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>'+byClass.map(b=>'<div class="passRow"><div class="passClass">'+b.cls+'</div><div class="passTrack" role="img" aria-label="'+b.cls+': '+b.pct.toFixed(1)+' percent passed"><div class="passFill" style="width:'+Math.max(0,Math.min(100,b.pct))+'%"></div></div><div class="passValue">'+b.pct.toFixed(1)+'%<small>'+b.pass+' of '+b.total+' passed</small></div></div>').join('')+'</div>';_top10=[...all].sort((a,b)=>a.aggr-b.aggr).slice(0,10);document.getElementById('dashTop10').innerHTML=_top10.map((x,i)=>'<div style="padding:6px;border-bottom:1px solid #eee">'+(i+1)+'. '+x.name+' - '+x.cls+' - AGGR '+x.aggr+' - AVG '+x.raw.toFixed(1)+' <button class="btn green" style="padding:4px 8px;font-size:11px" onclick="sendTopWhatsApp('+i+')">WhatsApp</button> <button class="btn blue" style="padding:4px 8px;font-size:11px" onclick="sendTopSMS('+i+')">SMS</button></div>').join('')||'No marks yet';}
 function searchLearnerGlobal(){let q=(document.getElementById('globalSearch').value||'').toLowerCase();let box=document.getElementById('globalResult');if(q.length<2){box.innerHTML='Type 2+ letters';return;}let term=document.getElementById('term').value;let f=[];classes.forEach(cls=>{DATA.filter(d=>d[0]==cls).forEach(d=>{if(d[1].toLowerCase().includes(q)){let s=learnerSummary(cls,term,d[1]);f.push({cls,name:d[1],aggr:s.aggr,raw:s.raw,has:s.has})}})});box.innerHTML=f.map(x=>'<div><b>'+x.name+'</b> - '+x.cls+' - AGGR '+(x.has?x.aggr:'-')+' - AVG '+x.raw.toFixed(1)+'</div>').join('')||'Not found';}
 function subjectPosition(cls,term,subj,name){let list=DATA.filter(d=>d[0]==cls).map(d=>{let s=getScoreFor(cls,subj,term,d[1]);return {name:d[1],total:s?s.total:-1}}).filter(x=>x.total>=0).sort((a,b)=>b.total-a.total);let idx=list.findIndex(x=>x.name==name);if(idx<0)return '-';let rank=1;for(let i=1;i<=idx;i++){if(list[i].total!==list[i-1].total)rank=i+1;}return suffix(rank);}
@@ -745,8 +988,7 @@ function prevLearner(){let s=document.getElementById('repLearner');if(s.selected
 function resultMessage(){let n=document.getElementById('repLearner').value,cls=document.getElementById('cls').value,term=document.getElementById('term').value;let cb=calcCoreBest(cls,term,n);return 'BOMSO M/A JHS - '+term+' Report: '+n+' ('+cls+') - Position: '+getBroadPosition(cls,term,n)+' - Best Six Aggregate: '+cb.aggr+' - Raw Score: '+cb.rawScore.toFixed(1)+' out of 600 - Total Score: '+cb.totalScore.toFixed(1)+' out of 1000';}
 function sendWhatsAppCurrent(){window.open('https://wa.me/?text='+encodeURIComponent(resultMessage()),'_blank');}
 function sendSMSCurrent(){window.location.href='sms:?body='+encodeURIComponent(resultMessage());}
-function edit(i,f,el){if(blockIfArchive()){render();return;}if(locked){alert('Locked! Press Lock Reports to unlock');return;}let v=el.value;if(v!==''){v=Number(v);let mx=MAX[f];if(v<0)v=0;if(v>mx)v=mx;el.value=v;}let rows=getRows();rows[i][f]=v;localSave(false);}
-function editAtt(i,f,v){if(blockIfArchive()){render();return;}let r=getAtt();r[i][f]=v;localSave(false);renderReport();}function editName(i,el){if(blockIfArchive()){render();return;}let cls=document.getElementById('cls').value,rows=getRows(),row=rows[i];if(!row)return;let oldName=row.name,newName=(el.value||'').trim().replace(/\s+/g,' ').toUpperCase();if(!newName){alert('Learner name cannot be empty.');el.value=oldName;return;}if(newName===oldName){el.value=oldName;return;}if(DATA.some(d=>d[0]===cls&&d[1]===newName)){alert('A learner with this name already exists in '+cls+'.');el.value=oldName;return;}DATA.forEach(d=>{if(d[0]===cls&&d[1]===oldName)d[1]=newName;});Object.keys(store).forEach(k=>{if(k.startsWith(cls+'|'))(store[k]||[]).forEach(x=>{if(x.name===oldName)x.name=newName;});});Object.keys(attStore).forEach(k=>{if(k.startsWith(cls+'|'))(attStore[k]||[]).forEach(x=>{if(x.name===oldName)x.name=newName;});});localSave(false);rebuildClasses();let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();}function editSex(i,v){if(blockIfArchive())return;let r=getRows();r[i].sex=v;save(false);}
+function edit(i,f,el){if(blockIfArchive()){render();return;}if(locked){alert('Locked! Press Lock Reports to unlock');return;}let v=el.value;if(v!==''){v=Number(v);let mx=MAX[f];if(v<0)v=0;if(v>mx)v=mx;el.value=v;}let rows=getRows();if(!rows[i])return;rows[i][f]=v;localSave(false);refreshVisibleMarkCalculations();}function editAtt(i,f,v){if(blockIfArchive()){render();return;}let r=getAtt();r[i][f]=v;localSave(false);renderReport();}function editName(i,el){if(blockIfArchive()){render();return;}let cls=document.getElementById('cls').value,rows=getRows(),row=rows[i];if(!row)return;let oldName=row.name,newName=(el.value||'').trim().replace(/\s+/g,' ').toUpperCase();if(!newName){alert('Learner name cannot be empty.');el.value=oldName;return;}if(newName===oldName){el.value=oldName;return;}if(DATA.some(d=>d[0]===cls&&d[1]===newName)){alert('A learner with this name already exists in '+cls+'.');el.value=oldName;return;}DATA.forEach(d=>{if(d[0]===cls&&d[1]===oldName)d[1]=newName;});Object.keys(store).forEach(k=>{if(k.startsWith(cls+'|'))(store[k]||[]).forEach(x=>{if(x.name===oldName)x.name=newName;});});Object.keys(attStore).forEach(k=>{if(k.startsWith(cls+'|'))(attStore[k]||[]).forEach(x=>{if(x.name===oldName)x.name=newName;});});localSave(false);rebuildClasses();let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();}function editSex(i,v){if(blockIfArchive())return;let r=getRows();r[i].sex=v;save(false);}
 function addLearner(){if(blockIfArchive())return;let cls=document.getElementById('cls').value;let n=prompt('Enter learner full name:');if(!n)return;n=n.trim().toUpperCase();if(!n)return;if(DATA.some(d=>d[0]==cls&&d[1]==n)){alert('Learner already exists in '+cls);return;}let s=prompt('Sex M/F:','F');let sex=(s||'F').toUpperCase().startsWith('M')?'M':'F';DATA.push([cls,n,sex]);sortClassInDATA(cls);rebuildClasses();saveDATA();let rows=getRows();if(!rows.some(r=>r.name==n))rows.push({name:n,sex:sex,ind:'',grp:'',cls:'',pro:'',exm:''});rows.sort((a,b)=>a.name.localeCompare(b.name));let att=getAtt();if(!att.some(r=>r.name==n))att.push({name:n,att:'',conduct:'',attitude:'',interest:'',remarks:''});att.sort((a,b)=>a.name.localeCompare(b.name));localStorage.setItem('bomso_att',JSON.stringify(attStore));save(false);let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();alert('Added '+n+' to '+cls+'.');}
 function deleteLearner(i){if(blockIfArchive())return;let cls=document.getElementById('cls').value;let rows=getRows();let r=rows[i];if(!r)return;let name=r.name;if(!confirm('Delete '+name+' from '+cls+'? This will remove the learner everywhere. Are you sure?'))return;DATA=DATA.filter(d=>!(d[0]==cls&&d[1]==name));rebuildClasses();Object.keys(store).forEach(k=>{if(k.startsWith(cls+'|')){store[k]=store[k].filter(x=>x.name!=name);}});Object.keys(attStore).forEach(k=>{if(k.startsWith(cls+'|')){attStore[k]=attStore[k].filter(x=>x.name!=name);}});try{repeaters=repeaters.filter(x=>x!=cls+'|'+name);saveRepeaters();}catch(e){}saveDATA();localStorage.setItem('bomso_att',JSON.stringify(attStore));save(false);let sel=document.getElementById('repLearner');if(sel)sel.dataset.cls='';render();alert('Deleted '+name+' from '+cls+'.');}
 function save(m){cloudSave(m);}function saveAttitude(){if(blockIfArchive())return;localStorage.setItem('bomso_att',JSON.stringify(attStore));cloudSave(false);pushToFirebase();alert('Attitude Saved');}
@@ -859,7 +1101,7 @@ async function makeReportPdfBlob(){if(typeof html2pdf==='undefined'){alert('PDF 
 async function downloadCurrentReportPDF(){let d=await makeReportPdfBlob();if(!d)return;let u=URL.createObjectURL(d.blob),a=document.createElement('a');a.href=u;a.download=d.file;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 async function shareCurrentReportPDF(channel){if(channel==='gmail'){let em=(document.getElementById('parentGmail').value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){alert('Enter a valid parent Gmail address first.');document.getElementById('parentGmail').focus();return;}}if(channel==='whatsapp'){let ph=(document.getElementById('parentWhatsApp').value||'').trim();if(!ph){alert('Enter the parent WhatsApp number first.');document.getElementById('parentWhatsApp').focus();return;}}let d=await makeReportPdfBlob();if(!d)return;let u=URL.createObjectURL(d.blob),a=document.createElement('a');a.href=u;a.download=d.file;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);if(channel==='gmail'){let email=(document.getElementById('parentGmail').value||'').trim();let url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email)+'&su='+encodeURIComponent('Bomso M/A JHS Report - '+d.learner+' - '+d.term)+'&body='+encodeURIComponent('Dear Parent/Guardian,\\n\\nPlease find attached the academic report for '+d.learner+' ('+d.cls+'), '+d.term+'.\\n\\nRegards,\\nBomso M/A JHS.');window.open(url,'_blank');alert('The report PDF has been downloaded. Attach it to the Gmail draft before sending.');}else{let phone=(document.getElementById('parentWhatsApp').value||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='233'+phone.slice(1);window.open('https://wa.me/'+phone+'?text='+encodeURIComponent('Bomso M/A JHS report for '+d.learner+' ('+d.cls+'), '+d.term+'. Please see the attached PDF.'),'_blank');alert('The report PDF has been downloaded. Attach it in the WhatsApp chat before sending.');}}
 let sel=document.getElementById('cls');sel.innerHTML=classes.map(c=>'<option>'+c+'</option>').join('');buildAcademicYears();refreshArchiveSelect();render();refreshTranscriptLearners();
-if(firebaseReady){document.getElementById('cloudStatus').innerText='Firebase Connected - bomso-jhs - Login to load';}
+if(firebaseReady){document.getElementById('cloudStatus').innerText='Firebase Connected - bomso-sba - Login to load';}
 document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 document.getElementById('loginEmail').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 </script></body></html>
